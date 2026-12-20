@@ -41,7 +41,7 @@ You need to set up a static IP address for your computer to get in same subnet (
 
 ![alt](assets/20250306141851.png)
 
-You can use the setup wizard (Basic Setup). **Note that the wizard only shows intended future, the shown settings have no connection to current setup!!!** You aim to configure - switch that connects LAN ports together - default LAN is 192.168.1.0/24 - DHCP service for LAN connected devices so that they get automatical IP addresses - router that provides a gateway to internet (WAN) - WAN is all other addresses than LAN addresses - router that applies NAT (network address translation) from LAN private addresses to WAN side address - firewall that blocks outside traffic coming into your LAN - firewall that blocks your port scans from accidentally reaching embedded lab network
+You can use the setup wizard (Basic Setup). **Note that the wizard only shows intended future, the shown settings have no connection to current setup!!!** You aim to configure - switch that connects LAN ports together - default LAN is 192.168.1.0/24 - DHCP service for LAN connected devices so that they get automatic IP addresses - router that provides a gateway to internet (WAN) - WAN is all other addresses than LAN addresses - router that applies NAT (network address translation) from LAN private addresses to WAN side address - firewall that blocks outside traffic coming into your LAN - firewall that blocks your port scans from accidentally reaching embedded lab network
 
 **WAN Configuration**
 
@@ -98,9 +98,9 @@ Packets to any other port is dropped.
 
 ### 3d. Testing the router / firewall setup
 
-1. Switch to automatical IP for your laptop ethernet interface. After disconnecting + connecting the ethernet cable back to ERX router, you should get IP address like 192.168.1.38 (that is the first IP in DHCP pool). On Windows command prompt, the command is `ipconfig`. This shows that DHCP server works OK and devices connected to LAN get IP addresses.
+1. Switch to automatic IP for your laptop ethernet interface. After disconnecting + connecting the ethernet cable back to ERX router, you should get IP address like 192.168.1.38 (that is the first IP in DHCP pool). On Windows command prompt, the command is `ipconfig`. This shows that DHCP server works OK and devices connected to LAN get IP addresses.
 
-2. Next lets check ERX routing and NAT. For the testing it is necessary that your data packets are sent via ERX. If you have wireless connection open, then you have multiple routes to internet from your laptop. It is not a problem, remeber that you can check how many routes with netmask `0.0.0.0` you have. On Windows command prompt, the command is `route print`.
+2. Next lets check ERX routing and NAT. For the testing it is necessary that your data packets are sent via ERX. If you have wireless connection open, then you have multiple routes to internet from your laptop. It is not a problem, remember that you can check how many routes with netmask `0.0.0.0` you have. On Windows command prompt, the command is `route print`.
 
 If there are multiple routes to internet, then Windows chooses the route with lowest metric. Typically ethernet metric is lower than wifi metric. Make sure gateway 192.168.1.1 (ERX) is either the only route or has lowest metric.
 
@@ -220,7 +220,7 @@ jpp@raspi:~ $ cd IOTstack
 jpp@raspi:~/IOTstack $ ./menu.sh
 ```
 
-Seelect `Build Stack`
+Select `Build Stack`
 Choose mosquitto, nodered, grafana and influxdb (for nodered you need to build separate configuration)
 
 Next create a docker macvlan network, in order to have a separate IP address for each container.
@@ -353,6 +353,6 @@ Go to tab `Administration / Feed Status` and wait... it takes some hours until v
 mosquitto_sub -h 192.168.1.129 -t "#" -v
 ```
 
-This will ask you install the necessary `mosquitto-clients` package if not installed yet. In the command - `-h` sets the broker IP - `-t "#"` subscribes to all topics - `-v` sets verbose mode so that both topic name and message are dispalyed
+This will ask you install the necessary `mosquitto-clients` package if not installed yet. In the command - `-h` sets the broker IP - `-t "#"` subscribes to all topics - `-v` sets verbose mode so that both topic name and message are displayed
 
 You should now have almost complete setup as shown in the diagram at the top of these instructions. Kali Wifi setup will require external wifi dongle.
